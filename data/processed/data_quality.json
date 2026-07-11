@@ -1,0 +1,12 @@
+{
+  "status": "pass",
+  "expected_rows": 144,
+  "actual_rows": 144,
+  "duplicate_game_month_keys": 0,
+  "errors": [],
+  "checks": {
+    "grain": "one Steam app \u00d7 one complete calendar month",
+    "coverage": "12 consecutive complete months after each release",
+    "validity": "non-negative counts; monthly average must not exceed monthly peak"
+  }
+}

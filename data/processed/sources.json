@@ -1,0 +1,82 @@
+{
+  "pulled_at": "2026-07-10T18:25:17Z",
+  "primary_metric_source": "SteamCharts public app pages \u2014 monthly average and peak concurrent Steam players.",
+  "source_methodology_url": "https://steamcharts.com/about",
+  "metadata_source": "Steam Store API \u2014 canonical title and release date.",
+  "metric_definition": "Monthly average concurrent Steam players. Retention index is each month divided by the first complete post-release month.",
+  "caveat": "Concurrent Steam players are not sales, unique players, ownership, engagement across other platforms, or a causal measure of game quality.",
+  "games": [
+    {
+      "app_id": 2358720,
+      "editorial_category": "Premium single-player",
+      "steamcharts_url": "https://steamcharts.com/app/2358720",
+      "steam_store_api_url": "https://store.steampowered.com/api/appdetails?appids=2358720&cc=us&l=en"
+    },
+    {
+      "app_id": 1771300,
+      "editorial_category": "Premium single-player",
+      "steamcharts_url": "https://steamcharts.com/app/1771300",
+      "steam_store_api_url": "https://store.steampowered.com/api/appdetails?appids=1771300&cc=us&l=en"
+    },
+    {
+      "app_id": 1903340,
+      "editorial_category": "Premium single-player",
+      "steamcharts_url": "https://steamcharts.com/app/1903340",
+      "steam_store_api_url": "https://store.steampowered.com/api/appdetails?appids=1903340&cc=us&l=en"
+    },
+    {
+      "app_id": 2379780,
+      "editorial_category": "Premium single-player",
+      "steamcharts_url": "https://steamcharts.com/app/2379780",
+      "steam_store_api_url": "https://store.steampowered.com/api/appdetails?appids=2379780&cc=us&l=en"
+    },
+    {
+      "app_id": 553850,
+      "editorial_category": "Persistent multiplayer",
+      "steamcharts_url": "https://steamcharts.com/app/553850",
+      "steam_store_api_url": "https://store.steampowered.com/api/appdetails?appids=553850&cc=us&l=en"
+    },
+    {
+      "app_id": 2073850,
+      "editorial_category": "Persistent multiplayer",
+      "steamcharts_url": "https://steamcharts.com/app/2073850",
+      "steam_store_api_url": "https://store.steampowered.com/api/appdetails?appids=2073850&cc=us&l=en"
+    },
+    {
+      "app_id": 2767030,
+      "editorial_category": "Persistent multiplayer",
+      "steamcharts_url": "https://steamcharts.com/app/2767030",
+      "steam_store_api_url": "https://store.steampowered.com/api/appdetails?appids=2767030&cc=us&l=en"
+    },
+    {
+      "app_id": 2507950,
+      "editorial_category": "Persistent multiplayer",
+      "steamcharts_url": "https://steamcharts.com/app/2507950",
+      "steam_store_api_url": "https://store.steampowered.com/api/appdetails?appids=2507950&cc=us&l=en"
+    },
+    {
+      "app_id": 1966720,
+      "editorial_category": "Social / co-op hit",
+      "steamcharts_url": "https://steamcharts.com/app/1966720",
+      "steam_store_api_url": "https://store.steampowered.com/api/appdetails?appids=1966720&cc=us&l=en"
+    },
+    {
+      "app_id": 2881650,
+      "editorial_category": "Social / co-op hit",
+      "steamcharts_url": "https://steamcharts.com/app/2881650",
+      "steam_store_api_url": "https://store.steampowered.com/api/appdetails?appids=2881650&cc=us&l=en"
+    },
+    {
+      "app_id": 3164500,
+      "editorial_category": "Social / co-op hit",
+      "steamcharts_url": "https://steamcharts.com/app/3164500",
+      "steam_store_api_url": "https://store.steampowered.com/api/appdetails?appids=3164500&cc=us&l=en"
+    },
+    {
+      "app_id": 3241660,
+      "editorial_category": "Social / co-op hit",
+      "steamcharts_url": "https://steamcharts.com/app/3241660",
+      "steam_store_api_url": "https://store.steampowered.com/api/appdetails?appids=3241660&cc=us&l=en"
+    }
+  ]
+}
