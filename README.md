@@ -2,14 +2,19 @@
 
 A concise, source-backed portfolio data visualization comparing the first 12 complete months of concurrent Steam-player activity for 12 recent games.
 
-## Run it
+## Open the report
+
+[View the hosted report](https://huggingface.co/spaces/DDDDD-433/steam-audience-lifecycles) or open the checked-in [standalone HTML](dist/index.html) locally. The report covers 12 games and 144 game-months. M1 is each game's first complete post-release month; M12 compares the average concurrent-player count with that baseline.
+
+## Rebuild the same report offline
 
 ```bash
-python3 scripts/fetch_steam_data.py
+git clone https://github.com/DDDD-433/steam-audience-lifecycles.git
+cd steam-audience-lifecycles
 python3 scripts/build_dashboard.py
 ```
 
-Then open `dist/index.html` in a browser.
+Open `dist/index.html` in a browser. The build reads the checked-in processed data and needs no API key, scraping, or package install. On Windows, use `python` if `python3` is unavailable. For a **new data snapshot**, run `python3 scripts/fetch_steam_data.py` first; that is optional and uses the network.
 
 ## Sources and caveats
 
