@@ -207,6 +207,38 @@ def source_tip(text: str, source: str) -> str:
     return f'<span class="source-tooltip" tabindex="0">{text}<span class="source-tooltip-content" role="tooltip">{esc(source)}</span></span>'
 
 
+def game_evidence(row: dict[str, object], series: list[dict[str, object]]) -> str:
+    def calendar_month(value: object) -> str:
+        return datetime.fromisoformat(str(value)).strftime("%b %Y")
+
+    series = sorted(series, key=lambda point: int(point["month_index"]))
+    first, last = series[0], series[-1]
+    name = esc(row["game"])
+    months = f"{calendar_month(first['month'])} to {calendar_month(last['month'])}"
+    monthly_rows = "".join(
+        f'<tr><th scope="row">M{point["month_index"]} · {calendar_month(point["month"])}</th>'
+        f'<td>{float(point["average_players"]):,.2f}</td>'
+        f'<td>{float(point["retention_index"]):.2f}</td></tr>'
+        for point in series
+    )
+    return f"""
+    <details class="game-evidence">
+      <summary><strong>{name}</strong> <span class="evidence-months">{months}</span></summary>
+      <div class="evidence-body">
+        <p class="evidence-sources">
+          <a href="{esc(first['steamcharts_url'])}">SteamCharts monthly series</a>
+          <a href="{esc(first['steam_store_api_url'])}">Steam Store release data (JSON)</a>
+        </p>
+        <div class="table-scroll">
+          <table aria-label="{name}: first-year monthly player data">
+            <thead><tr><th scope="col">Month</th><th scope="col">Average CCU</th><th scope="col">Index (M1 = 100)</th></tr></thead>
+            <tbody>{monthly_rows}</tbody>
+          </table>
+        </div>
+      </div>
+    </details>"""
+
+
 def main() -> None:
     retention = read_csv("first_year_retention.csv")
     summary = read_csv("game_summary.csv")
@@ -279,6 +311,7 @@ def main() -> None:
         "</tr>"
         for row in ranked
     )
+    evidence = "".join(game_evidence(row, by_game[str(row["game"])]) for row in ranked)
     category_legend = "".join(
         f'<span class="legend-item"><i style="background:{COLORS[category]}"></i>{esc(category)}</span>'
         for category in CATEGORY_ORDER
@@ -322,6 +355,20 @@ def main() -> None:
       .method-grid p, .method-grid li { color:var(--secondary); font-size:12px; line-height:19px; }
       .method-grid p { margin:0; }
       .method-grid ul { margin:8px 0 0; padding-left:18px; }
+      .evidence { margin:0 0 46px; }
+      .evidence-list { padding:0 20px; }
+      .game-evidence + .game-evidence { border-top:1px solid var(--border); }
+      .game-evidence summary { padding:12px 0; cursor:pointer; }
+      .game-evidence summary::marker { color:var(--blue); }
+      .game-evidence summary:hover strong { color:var(--blue); }
+      .game-evidence summary:focus-visible { outline:2px solid var(--blue); outline-offset:3px; }
+      .evidence-months { float:right; color:var(--secondary); font-size:12px; }
+      .evidence-body { margin:0 0 14px; border:1px solid var(--border); border-radius:9px; background:var(--surface); }
+      .evidence-sources { display:flex; flex-wrap:wrap; gap:6px 16px; margin:0; padding:10px 14px; border-bottom:1px solid var(--border); font-size:12px; }
+      .evidence-body tbody th { color:var(--secondary); font-weight:500; }
+      .evidence-body tbody tr:last-child th { border-bottom:0; }
+      .evidence-body td, .evidence-body th { padding:6px 10px; }
+      @media (max-width:600px) { .evidence-months { float:none; display:block; padding-left:16px; } .evidence-list { padding:0 14px; } }
       .chart-note { color:var(--muted); }
       @media (max-width:800px) { main { padding:36px 18px; } .grid-2,.method-grid,.finding-grid { grid-template-columns:1fr; } .metrics { grid-template-columns:1fr 1fr; } .grid-2 .chart-wrap { padding-left:18px; } }
       @media (max-width:600px) { .chart-wrap { -webkit-overflow-scrolling:touch; } [data-recharts-chart][data-recharts-ready=\"true\"] [data-recharts-fallback] { display:block !important; } [data-recharts-chart][data-recharts-ready=\"true\"] [data-recharts-live] { display:none !important; } }
@@ -397,8 +444,12 @@ def main() -> None:
 
       <article class="reading">
         <section class="card table-card">
-          <div class="card-head"><div><h3>Exact comparison table</h3><p>Click a title to inspect its public SteamCharts source page.</p></div></div>
+          <div class="card-head"><div><h3>Comparison at a glance</h3><p>Click a title to inspect SteamCharts, or <a href="#monthly-evidence">see the monthly evidence below</a>.</p></div></div>
           <div class="table-scroll"><table><thead><tr><th>Game</th><th>Editorial group</th><th>M1 average CCU</th><th>M3 index</th><th>M6 index</th><th>M12 index</th></tr></thead><tbody>{table_rows}</tbody></table></div>
+        </section>
+        <section class="card evidence" id="monthly-evidence" aria-labelledby="monthly-evidence-title">
+          <div class="card-head"><div><h3 id="monthly-evidence-title">Monthly evidence by game</h3><p>Open a game to see the calendar months and average concurrent players used in the report. Each index is relative to that game's M1, not a count of returning players.</p></div></div>
+          <div class="evidence-list">{evidence}</div>
         </section>
         <section class="narrative" data-contract-section="methodology"><h2>Read this before judging the chart</h2><div class="method-grid"><section><h3>Metric and window</h3><p><strong>Concurrent-player index</strong> = monthly average concurrent Steam players ÷ the first complete post-release month's average × 100.</p><ul><li>Partial launch months are excluded.</li><li>Each game has 12 consecutive complete months.</li><li>Category lines are medians of four selected games.</li></ul></section><section><h3>Sources and validation</h3><p>{esc(source_note)}</p><ul><li><a href="https://steamcharts.com/about" target="_blank" rel="noreferrer">SteamCharts methodology</a></li><li><a href="https://partner.steamgames.com/doc/webapi/isteamuserstats" target="_blank" rel="noreferrer">Steam’s current-player API documentation</a></li><li>{esc(quality_note)}</li></ul></section></div></section>
         <section class="caveat" data-contract-section="caveats-and-assumptions"><strong>This is not a sales chart.</strong> Steam concurrent players are not sales, ownership, unique people, review scores, player hours, or activity on consoles and other PC storefronts. SteamCharts is a third-party hourly-sampled source, so its figures can be revised. The selected 12 games are an intentional portfolio sample—not a representative census of all releases.</section>

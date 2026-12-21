@@ -4,7 +4,7 @@ A concise, source-backed portfolio data visualization comparing the first 12 com
 
 ## Open the report
 
-[View the hosted report](https://huggingface.co/spaces/DDDDD-433/steam-audience-lifecycles) or open the checked-in [standalone HTML](dist/index.html) locally. The report covers 12 games and 144 game-months. M1 is each game's first complete post-release month; M12 compares the average concurrent-player count with that baseline.
+[View the hosted report](https://huggingface.co/spaces/DDDDD-433/steam-audience-lifecycles) or open the checked-in [standalone HTML](dist/index.html) locally. The report covers 12 games and 144 game-months. M1 is each game's first complete post-release month; M12 compares the average concurrent-player count with that baseline. Expand a title in **Monthly evidence by game** to inspect its calendar window, monthly averages, and source links without leaving the report.
 
 ## Rebuild the same report offline
 

@@ -65,6 +65,20 @@
       .method-grid p, .method-grid li { color:var(--secondary); font-size:12px; line-height:19px; }
       .method-grid p { margin:0; }
       .method-grid ul { margin:8px 0 0; padding-left:18px; }
+      .evidence { margin:0 0 46px; }
+      .evidence-list { padding:0 20px; }
+      .game-evidence + .game-evidence { border-top:1px solid var(--border); }
+      .game-evidence summary { padding:12px 0; cursor:pointer; }
+      .game-evidence summary::marker { color:var(--blue); }
+      .game-evidence summary:hover strong { color:var(--blue); }
+      .game-evidence summary:focus-visible { outline:2px solid var(--blue); outline-offset:3px; }
+      .evidence-months { float:right; color:var(--secondary); font-size:12px; }
+      .evidence-body { margin:0 0 14px; border:1px solid var(--border); border-radius:9px; background:var(--surface); }
+      .evidence-sources { display:flex; flex-wrap:wrap; gap:6px 16px; margin:0; padding:10px 14px; border-bottom:1px solid var(--border); font-size:12px; }
+      .evidence-body tbody th { color:var(--secondary); font-weight:500; }
+      .evidence-body tbody tr:last-child th { border-bottom:0; }
+      .evidence-body td, .evidence-body th { padding:6px 10px; }
+      @media (max-width:600px) { .evidence-months { float:none; display:block; padding-left:16px; } .evidence-list { padding:0 14px; } }
       .chart-note { color:var(--muted); }
       @media (max-width:800px) { main { padding:36px 18px; } .grid-2,.method-grid,.finding-grid { grid-template-columns:1fr; } .metrics { grid-template-columns:1fr 1fr; } .grid-2 .chart-wrap { padding-left:18px; } }
       @media (max-width:600px) { .chart-wrap { -webkit-overflow-scrolling:touch; } [data-recharts-chart][data-recharts-ready="true"] [data-recharts-fallback] { display:block !important; } [data-recharts-chart][data-recharts-ready="true"] [data-recharts-live] { display:none !important; } }
@@ -130,8 +144,192 @@
 
       <article class="reading">
         <section class="card table-card">
-          <div class="card-head"><div><h3>Exact comparison table</h3><p>Click a title to inspect its public SteamCharts source page.</p></div></div>
+          <div class="card-head"><div><h3>Comparison at a glance</h3><p>Click a title to inspect SteamCharts, or <a href="#monthly-evidence">see the monthly evidence below</a>.</p></div></div>
           <div class="table-scroll"><table><thead><tr><th>Game</th><th>Editorial group</th><th>M1 average CCU</th><th>M3 index</th><th>M6 index</th><th>M12 index</th></tr></thead><tbody><tr><td><a href="https://steamcharts.com/app/2507950" target="_blank" rel="noreferrer">Delta Force</a></td><td>Persistent multiplayer</td><td>73K</td><td>73.4%</td><td>108.0%</td><td class="accent">95.6%</td></tr><tr><td><a href="https://steamcharts.com/app/2379780" target="_blank" rel="noreferrer">Balatro</a></td><td>Premium single-player</td><td>26K</td><td>47.7%</td><td>24.4%</td><td class="accent">84.3%</td></tr><tr><td><a href="https://steamcharts.com/app/1771300" target="_blank" rel="noreferrer">Kingdom Come: Deliverance II</a></td><td>Premium single-player</td><td>47K</td><td>28.7%</td><td>22.1%</td><td class="accent">44.4%</td></tr><tr><td><a href="https://steamcharts.com/app/1966720" target="_blank" rel="noreferrer">Lethal Company</a></td><td>Social / co-op hit</td><td>39K</td><td>242.5%</td><td>61.5%</td><td class="accent">34.7%</td></tr><tr><td><a href="https://steamcharts.com/app/2767030" target="_blank" rel="noreferrer">Marvel Rivals</a></td><td>Persistent multiplayer</td><td>306K</td><td>47.1%</td><td>26.1%</td><td class="accent">24.7%</td></tr><tr><td><a href="https://steamcharts.com/app/3241660" target="_blank" rel="noreferrer">R.E.P.O.</a></td><td>Social / co-op hit</td><td>105K</td><td>57.3%</td><td>21.0%</td><td class="accent">24.6%</td></tr><tr><td><a href="https://steamcharts.com/app/553850" target="_blank" rel="noreferrer">HELLDIVERS™ 2</a></td><td>Persistent multiplayer</td><td>217K</td><td>30.0%</td><td>11.3%</td><td class="accent">24.5%</td></tr><tr><td><a href="https://steamcharts.com/app/2073850" target="_blank" rel="noreferrer">THE FINALS</a></td><td>Persistent multiplayer</td><td>60K</td><td>36.1%</td><td>24.7%</td><td class="accent">22.4%</td></tr><tr><td><a href="https://steamcharts.com/app/2881650" target="_blank" rel="noreferrer">Content Warning</a></td><td>Social / co-op hit</td><td>9K</td><td>44.2%</td><td>22.3%</td><td class="accent">12.0%</td></tr><tr><td><a href="https://steamcharts.com/app/1903340" target="_blank" rel="noreferrer">Clair Obscur: Expedition 33</a></td><td>Premium single-player</td><td>64K</td><td>25.8%</td><td>11.9%</td><td class="accent">10.7%</td></tr><tr><td><a href="https://steamcharts.com/app/3164500" target="_blank" rel="noreferrer">Schedule I</a></td><td>Social / co-op hit</td><td>179K</td><td>10.1%</td><td>9.5%</td><td class="accent">8.9%</td></tr><tr><td><a href="https://steamcharts.com/app/2358720" target="_blank" rel="noreferrer">Black Myth: Wukong</a></td><td>Premium single-player</td><td>333K</td><td>12.0%</td><td>7.5%</td><td class="accent">6.4%</td></tr></tbody></table></div>
+        </section>
+        <section class="card evidence" id="monthly-evidence" aria-labelledby="monthly-evidence-title">
+          <div class="card-head"><div><h3 id="monthly-evidence-title">Monthly evidence by game</h3><p>Open a game to see the calendar months and average concurrent players used in the report. Each index is relative to that game's M1, not a count of returning players.</p></div></div>
+          <div class="evidence-list">
+    <details class="game-evidence">
+      <summary><strong>Delta Force</strong> <span class="evidence-months">Jan 2025 to Dec 2025</span></summary>
+      <div class="evidence-body">
+        <p class="evidence-sources">
+          <a href="https://steamcharts.com/app/2507950">SteamCharts monthly series</a>
+          <a href="https://store.steampowered.com/api/appdetails?appids=2507950&amp;cc=us&amp;l=en">Steam Store release data (JSON)</a>
+        </p>
+        <div class="table-scroll">
+          <table aria-label="Delta Force: first-year monthly player data">
+            <thead><tr><th scope="col">Month</th><th scope="col">Average CCU</th><th scope="col">Index (M1 = 100)</th></tr></thead>
+            <tbody><tr><th scope="row">M1 · Jan 2025</th><td>73,111.11</td><td>100.00</td></tr><tr><th scope="row">M2 · Feb 2025</th><td>65,654.06</td><td>89.80</td></tr><tr><th scope="row">M3 · Mar 2025</th><td>53,638.20</td><td>73.37</td></tr><tr><th scope="row">M4 · Apr 2025</th><td>54,864.73</td><td>75.04</td></tr><tr><th scope="row">M5 · May 2025</th><td>74,248.72</td><td>101.56</td></tr><tr><th scope="row">M6 · Jun 2025</th><td>78,939.86</td><td>107.97</td></tr><tr><th scope="row">M7 · Jul 2025</th><td>99,220.14</td><td>135.71</td></tr><tr><th scope="row">M8 · Aug 2025</th><td>103,143.78</td><td>141.08</td></tr><tr><th scope="row">M9 · Sep 2025</th><td>107,631.80</td><td>147.22</td></tr><tr><th scope="row">M10 · Oct 2025</th><td>100,516.20</td><td>137.48</td></tr><tr><th scope="row">M11 · Nov 2025</th><td>90,661.72</td><td>124.01</td></tr><tr><th scope="row">M12 · Dec 2025</th><td>69,896.05</td><td>95.60</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+    <details class="game-evidence">
+      <summary><strong>Balatro</strong> <span class="evidence-months">Mar 2024 to Feb 2025</span></summary>
+      <div class="evidence-body">
+        <p class="evidence-sources">
+          <a href="https://steamcharts.com/app/2379780">SteamCharts monthly series</a>
+          <a href="https://store.steampowered.com/api/appdetails?appids=2379780&amp;cc=us&amp;l=en">Steam Store release data (JSON)</a>
+        </p>
+        <div class="table-scroll">
+          <table aria-label="Balatro: first-year monthly player data">
+            <thead><tr><th scope="col">Month</th><th scope="col">Average CCU</th><th scope="col">Index (M1 = 100)</th></tr></thead>
+            <tbody><tr><th scope="row">M1 · Mar 2024</th><td>26,391.68</td><td>100.00</td></tr><tr><th scope="row">M2 · Apr 2024</th><td>18,939.78</td><td>71.76</td></tr><tr><th scope="row">M3 · May 2024</th><td>12,597.04</td><td>47.73</td></tr><tr><th scope="row">M4 · Jun 2024</th><td>8,321.49</td><td>31.53</td></tr><tr><th scope="row">M5 · Jul 2024</th><td>7,941.08</td><td>30.09</td></tr><tr><th scope="row">M6 · Aug 2024</th><td>6,450.81</td><td>24.44</td></tr><tr><th scope="row">M7 · Sep 2024</th><td>6,036.41</td><td>22.87</td></tr><tr><th scope="row">M8 · Oct 2024</th><td>5,732.55</td><td>21.72</td></tr><tr><th scope="row">M9 · Nov 2024</th><td>8,480.74</td><td>32.13</td></tr><tr><th scope="row">M10 · Dec 2024</th><td>21,351.39</td><td>80.90</td></tr><tr><th scope="row">M11 · Jan 2025</th><td>29,741.45</td><td>112.69</td></tr><tr><th scope="row">M12 · Feb 2025</th><td>22,261.02</td><td>84.35</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+    <details class="game-evidence">
+      <summary><strong>Kingdom Come: Deliverance II</strong> <span class="evidence-months">Mar 2025 to Feb 2026</span></summary>
+      <div class="evidence-body">
+        <p class="evidence-sources">
+          <a href="https://steamcharts.com/app/1771300">SteamCharts monthly series</a>
+          <a href="https://store.steampowered.com/api/appdetails?appids=1771300&amp;cc=us&amp;l=en">Steam Store release data (JSON)</a>
+        </p>
+        <div class="table-scroll">
+          <table aria-label="Kingdom Come: Deliverance II: first-year monthly player data">
+            <thead><tr><th scope="col">Month</th><th scope="col">Average CCU</th><th scope="col">Index (M1 = 100)</th></tr></thead>
+            <tbody><tr><th scope="row">M1 · Mar 2025</th><td>46,513.25</td><td>100.00</td></tr><tr><th scope="row">M2 · Apr 2025</th><td>18,668.72</td><td>40.14</td></tr><tr><th scope="row">M3 · May 2025</th><td>13,355.74</td><td>28.71</td></tr><tr><th scope="row">M4 · Jun 2025</th><td>10,190.31</td><td>21.91</td></tr><tr><th scope="row">M5 · Jul 2025</th><td>10,350.04</td><td>22.25</td></tr><tr><th scope="row">M6 · Aug 2025</th><td>10,264.44</td><td>22.07</td></tr><tr><th scope="row">M7 · Sep 2025</th><td>16,522.60</td><td>35.52</td></tr><tr><th scope="row">M8 · Oct 2025</th><td>12,543.31</td><td>26.97</td></tr><tr><th scope="row">M9 · Nov 2025</th><td>18,908.25</td><td>40.65</td></tr><tr><th scope="row">M10 · Dec 2025</th><td>22,478.16</td><td>48.33</td></tr><tr><th scope="row">M11 · Jan 2026</th><td>29,156.42</td><td>62.68</td></tr><tr><th scope="row">M12 · Feb 2026</th><td>20,663.05</td><td>44.42</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+    <details class="game-evidence">
+      <summary><strong>Lethal Company</strong> <span class="evidence-months">Nov 2023 to Oct 2024</span></summary>
+      <div class="evidence-body">
+        <p class="evidence-sources">
+          <a href="https://steamcharts.com/app/1966720">SteamCharts monthly series</a>
+          <a href="https://store.steampowered.com/api/appdetails?appids=1966720&amp;cc=us&amp;l=en">Steam Store release data (JSON)</a>
+        </p>
+        <div class="table-scroll">
+          <table aria-label="Lethal Company: first-year monthly player data">
+            <thead><tr><th scope="col">Month</th><th scope="col">Average CCU</th><th scope="col">Index (M1 = 100)</th></tr></thead>
+            <tbody><tr><th scope="row">M1 · Nov 2023</th><td>38,974.03</td><td>100.00</td></tr><tr><th scope="row">M2 · Dec 2023</th><td>107,896.83</td><td>276.84</td></tr><tr><th scope="row">M3 · Jan 2024</th><td>94,512.97</td><td>242.50</td></tr><tr><th scope="row">M4 · Feb 2024</th><td>51,334.22</td><td>131.71</td></tr><tr><th scope="row">M5 · Mar 2024</th><td>26,694.10</td><td>68.49</td></tr><tr><th scope="row">M6 · Apr 2024</th><td>23,958.14</td><td>61.47</td></tr><tr><th scope="row">M7 · May 2024</th><td>13,761.73</td><td>35.31</td></tr><tr><th scope="row">M8 · Jun 2024</th><td>12,059.12</td><td>30.94</td></tr><tr><th scope="row">M9 · Jul 2024</th><td>14,274.72</td><td>36.63</td></tr><tr><th scope="row">M10 · Aug 2024</th><td>16,668.09</td><td>42.77</td></tr><tr><th scope="row">M11 · Sep 2024</th><td>15,901.65</td><td>40.80</td></tr><tr><th scope="row">M12 · Oct 2024</th><td>13,525.76</td><td>34.70</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+    <details class="game-evidence">
+      <summary><strong>Marvel Rivals</strong> <span class="evidence-months">Jan 2025 to Dec 2025</span></summary>
+      <div class="evidence-body">
+        <p class="evidence-sources">
+          <a href="https://steamcharts.com/app/2767030">SteamCharts monthly series</a>
+          <a href="https://store.steampowered.com/api/appdetails?appids=2767030&amp;cc=us&amp;l=en">Steam Store release data (JSON)</a>
+        </p>
+        <div class="table-scroll">
+          <table aria-label="Marvel Rivals: first-year monthly player data">
+            <thead><tr><th scope="col">Month</th><th scope="col">Average CCU</th><th scope="col">Index (M1 = 100)</th></tr></thead>
+            <tbody><tr><th scope="row">M1 · Jan 2025</th><td>306,065.72</td><td>100.00</td></tr><tr><th scope="row">M2 · Feb 2025</th><td>227,999.59</td><td>74.49</td></tr><tr><th scope="row">M3 · Mar 2025</th><td>144,301.85</td><td>47.15</td></tr><tr><th scope="row">M4 · Apr 2025</th><td>134,118.13</td><td>43.82</td></tr><tr><th scope="row">M5 · May 2025</th><td>102,116.47</td><td>33.36</td></tr><tr><th scope="row">M6 · Jun 2025</th><td>79,805.77</td><td>26.07</td></tr><tr><th scope="row">M7 · Jul 2025</th><td>82,825.08</td><td>27.06</td></tr><tr><th scope="row">M8 · Aug 2025</th><td>77,502.23</td><td>25.32</td></tr><tr><th scope="row">M9 · Sep 2025</th><td>64,417.54</td><td>21.05</td></tr><tr><th scope="row">M10 · Oct 2025</th><td>63,715.70</td><td>20.82</td></tr><tr><th scope="row">M11 · Nov 2025</th><td>65,301.49</td><td>21.34</td></tr><tr><th scope="row">M12 · Dec 2025</th><td>75,491.61</td><td>24.67</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+    <details class="game-evidence">
+      <summary><strong>R.E.P.O.</strong> <span class="evidence-months">Mar 2025 to Feb 2026</span></summary>
+      <div class="evidence-body">
+        <p class="evidence-sources">
+          <a href="https://steamcharts.com/app/3241660">SteamCharts monthly series</a>
+          <a href="https://store.steampowered.com/api/appdetails?appids=3241660&amp;cc=us&amp;l=en">Steam Store release data (JSON)</a>
+        </p>
+        <div class="table-scroll">
+          <table aria-label="R.E.P.O.: first-year monthly player data">
+            <thead><tr><th scope="col">Month</th><th scope="col">Average CCU</th><th scope="col">Index (M1 = 100)</th></tr></thead>
+            <tbody><tr><th scope="row">M1 · Mar 2025</th><td>105,384.22</td><td>100.00</td></tr><tr><th scope="row">M2 · Apr 2025</th><td>103,812.57</td><td>98.51</td></tr><tr><th scope="row">M3 · May 2025</th><td>60,364.70</td><td>57.28</td></tr><tr><th scope="row">M4 · Jun 2025</th><td>38,247.79</td><td>36.29</td></tr><tr><th scope="row">M5 · Jul 2025</th><td>33,249.65</td><td>31.55</td></tr><tr><th scope="row">M6 · Aug 2025</th><td>22,137.56</td><td>21.01</td></tr><tr><th scope="row">M7 · Sep 2025</th><td>18,483.07</td><td>17.54</td></tr><tr><th scope="row">M8 · Oct 2025</th><td>20,075.61</td><td>19.05</td></tr><tr><th scope="row">M9 · Nov 2025</th><td>53,070.91</td><td>50.36</td></tr><tr><th scope="row">M10 · Dec 2025</th><td>28,087.17</td><td>26.65</td></tr><tr><th scope="row">M11 · Jan 2026</th><td>37,775.11</td><td>35.85</td></tr><tr><th scope="row">M12 · Feb 2026</th><td>25,930.39</td><td>24.61</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+    <details class="game-evidence">
+      <summary><strong>HELLDIVERS™ 2</strong> <span class="evidence-months">Mar 2024 to Feb 2025</span></summary>
+      <div class="evidence-body">
+        <p class="evidence-sources">
+          <a href="https://steamcharts.com/app/553850">SteamCharts monthly series</a>
+          <a href="https://store.steampowered.com/api/appdetails?appids=553850&amp;cc=us&amp;l=en">Steam Store release data (JSON)</a>
+        </p>
+        <div class="table-scroll">
+          <table aria-label="HELLDIVERS™ 2: first-year monthly player data">
+            <thead><tr><th scope="col">Month</th><th scope="col">Average CCU</th><th scope="col">Index (M1 = 100)</th></tr></thead>
+            <tbody><tr><th scope="row">M1 · Mar 2024</th><td>217,045.57</td><td>100.00</td></tr><tr><th scope="row">M2 · Apr 2024</th><td>142,853.62</td><td>65.82</td></tr><tr><th scope="row">M3 · May 2024</th><td>65,221.40</td><td>30.05</td></tr><tr><th scope="row">M4 · Jun 2024</th><td>41,638.31</td><td>19.18</td></tr><tr><th scope="row">M5 · Jul 2024</th><td>23,928.28</td><td>11.02</td></tr><tr><th scope="row">M6 · Aug 2024</th><td>24,574.10</td><td>11.32</td></tr><tr><th scope="row">M7 · Sep 2024</th><td>25,885.31</td><td>11.93</td></tr><tr><th scope="row">M8 · Oct 2024</th><td>30,407.27</td><td>14.01</td></tr><tr><th scope="row">M9 · Nov 2024</th><td>29,650.66</td><td>13.66</td></tr><tr><th scope="row">M10 · Dec 2024</th><td>56,734.54</td><td>26.14</td></tr><tr><th scope="row">M11 · Jan 2025</th><td>46,838.92</td><td>21.58</td></tr><tr><th scope="row">M12 · Feb 2025</th><td>53,276.32</td><td>24.55</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+    <details class="game-evidence">
+      <summary><strong>THE FINALS</strong> <span class="evidence-months">Jan 2024 to Dec 2024</span></summary>
+      <div class="evidence-body">
+        <p class="evidence-sources">
+          <a href="https://steamcharts.com/app/2073850">SteamCharts monthly series</a>
+          <a href="https://store.steampowered.com/api/appdetails?appids=2073850&amp;cc=us&amp;l=en">Steam Store release data (JSON)</a>
+        </p>
+        <div class="table-scroll">
+          <table aria-label="THE FINALS: first-year monthly player data">
+            <thead><tr><th scope="col">Month</th><th scope="col">Average CCU</th><th scope="col">Index (M1 = 100)</th></tr></thead>
+            <tbody><tr><th scope="row">M1 · Jan 2024</th><td>60,179.42</td><td>100.00</td></tr><tr><th scope="row">M2 · Feb 2024</th><td>24,848.36</td><td>41.29</td></tr><tr><th scope="row">M3 · Mar 2024</th><td>21,712.26</td><td>36.08</td></tr><tr><th scope="row">M4 · Apr 2024</th><td>15,389.79</td><td>25.57</td></tr><tr><th scope="row">M5 · May 2024</th><td>12,379.33</td><td>20.57</td></tr><tr><th scope="row">M6 · Jun 2024</th><td>14,841.04</td><td>24.66</td></tr><tr><th scope="row">M7 · Jul 2024</th><td>11,819.09</td><td>19.64</td></tr><tr><th scope="row">M8 · Aug 2024</th><td>11,933.55</td><td>19.83</td></tr><tr><th scope="row">M9 · Sep 2024</th><td>12,849.13</td><td>21.35</td></tr><tr><th scope="row">M10 · Oct 2024</th><td>15,495.20</td><td>25.75</td></tr><tr><th scope="row">M11 · Nov 2024</th><td>14,260.01</td><td>23.70</td></tr><tr><th scope="row">M12 · Dec 2024</th><td>13,486.57</td><td>22.41</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+    <details class="game-evidence">
+      <summary><strong>Content Warning</strong> <span class="evidence-months">May 2024 to Apr 2025</span></summary>
+      <div class="evidence-body">
+        <p class="evidence-sources">
+          <a href="https://steamcharts.com/app/2881650">SteamCharts monthly series</a>
+          <a href="https://store.steampowered.com/api/appdetails?appids=2881650&amp;cc=us&amp;l=en">Steam Store release data (JSON)</a>
+        </p>
+        <div class="table-scroll">
+          <table aria-label="Content Warning: first-year monthly player data">
+            <thead><tr><th scope="col">Month</th><th scope="col">Average CCU</th><th scope="col">Index (M1 = 100)</th></tr></thead>
+            <tbody><tr><th scope="row">M1 · May 2024</th><td>9,466.76</td><td>100.00</td></tr><tr><th scope="row">M2 · Jun 2024</th><td>5,048.03</td><td>53.32</td></tr><tr><th scope="row">M3 · Jul 2024</th><td>4,186.32</td><td>44.22</td></tr><tr><th scope="row">M4 · Aug 2024</th><td>3,292.28</td><td>34.78</td></tr><tr><th scope="row">M5 · Sep 2024</th><td>2,470.13</td><td>26.09</td></tr><tr><th scope="row">M6 · Oct 2024</th><td>2,115.37</td><td>22.35</td></tr><tr><th scope="row">M7 · Nov 2024</th><td>1,929.06</td><td>20.38</td></tr><tr><th scope="row">M8 · Dec 2024</th><td>2,793.83</td><td>29.51</td></tr><tr><th scope="row">M9 · Jan 2025</th><td>2,586.88</td><td>27.33</td></tr><tr><th scope="row">M10 · Feb 2025</th><td>2,790.89</td><td>29.48</td></tr><tr><th scope="row">M11 · Mar 2025</th><td>1,877.60</td><td>19.83</td></tr><tr><th scope="row">M12 · Apr 2025</th><td>1,139.82</td><td>12.04</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+    <details class="game-evidence">
+      <summary><strong>Clair Obscur: Expedition 33</strong> <span class="evidence-months">May 2025 to Apr 2026</span></summary>
+      <div class="evidence-body">
+        <p class="evidence-sources">
+          <a href="https://steamcharts.com/app/1903340">SteamCharts monthly series</a>
+          <a href="https://store.steampowered.com/api/appdetails?appids=1903340&amp;cc=us&amp;l=en">Steam Store release data (JSON)</a>
+        </p>
+        <div class="table-scroll">
+          <table aria-label="Clair Obscur: Expedition 33: first-year monthly player data">
+            <thead><tr><th scope="col">Month</th><th scope="col">Average CCU</th><th scope="col">Index (M1 = 100)</th></tr></thead>
+            <tbody><tr><th scope="row">M1 · May 2025</th><td>63,898.09</td><td>100.00</td></tr><tr><th scope="row">M2 · Jun 2025</th><td>25,621.08</td><td>40.10</td></tr><tr><th scope="row">M3 · Jul 2025</th><td>16,461.90</td><td>25.76</td></tr><tr><th scope="row">M4 · Aug 2025</th><td>11,739.74</td><td>18.37</td></tr><tr><th scope="row">M5 · Sep 2025</th><td>8,463.73</td><td>13.25</td></tr><tr><th scope="row">M6 · Oct 2025</th><td>7,595.82</td><td>11.89</td></tr><tr><th scope="row">M7 · Nov 2025</th><td>13,169.29</td><td>20.61</td></tr><tr><th scope="row">M8 · Dec 2025</th><td>27,271.98</td><td>42.68</td></tr><tr><th scope="row">M9 · Jan 2026</th><td>21,482.23</td><td>33.62</td></tr><tr><th scope="row">M10 · Feb 2026</th><td>10,474.17</td><td>16.39</td></tr><tr><th scope="row">M11 · Mar 2026</th><td>7,777.46</td><td>12.17</td></tr><tr><th scope="row">M12 · Apr 2026</th><td>6,842.18</td><td>10.71</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+    <details class="game-evidence">
+      <summary><strong>Schedule I</strong> <span class="evidence-months">Apr 2025 to Mar 2026</span></summary>
+      <div class="evidence-body">
+        <p class="evidence-sources">
+          <a href="https://steamcharts.com/app/3164500">SteamCharts monthly series</a>
+          <a href="https://store.steampowered.com/api/appdetails?appids=3164500&amp;cc=us&amp;l=en">Steam Store release data (JSON)</a>
+        </p>
+        <div class="table-scroll">
+          <table aria-label="Schedule I: first-year monthly player data">
+            <thead><tr><th scope="col">Month</th><th scope="col">Average CCU</th><th scope="col">Index (M1 = 100)</th></tr></thead>
+            <tbody><tr><th scope="row">M1 · Apr 2025</th><td>178,926.55</td><td>100.00</td></tr><tr><th scope="row">M2 · May 2025</th><td>45,810.60</td><td>25.60</td></tr><tr><th scope="row">M3 · Jun 2025</th><td>17,994.00</td><td>10.06</td></tr><tr><th scope="row">M4 · Jul 2025</th><td>15,419.81</td><td>8.62</td></tr><tr><th scope="row">M5 · Aug 2025</th><td>13,241.65</td><td>7.40</td></tr><tr><th scope="row">M6 · Sep 2025</th><td>17,079.23</td><td>9.55</td></tr><tr><th scope="row">M7 · Oct 2025</th><td>11,427.03</td><td>6.39</td></tr><tr><th scope="row">M8 · Nov 2025</th><td>10,646.93</td><td>5.95</td></tr><tr><th scope="row">M9 · Dec 2025</th><td>12,860.24</td><td>7.19</td></tr><tr><th scope="row">M10 · Jan 2026</th><td>18,224.12</td><td>10.19</td></tr><tr><th scope="row">M11 · Feb 2026</th><td>14,976.97</td><td>8.37</td></tr><tr><th scope="row">M12 · Mar 2026</th><td>15,837.02</td><td>8.85</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+    <details class="game-evidence">
+      <summary><strong>Black Myth: Wukong</strong> <span class="evidence-months">Sep 2024 to Aug 2025</span></summary>
+      <div class="evidence-body">
+        <p class="evidence-sources">
+          <a href="https://steamcharts.com/app/2358720">SteamCharts monthly series</a>
+          <a href="https://store.steampowered.com/api/appdetails?appids=2358720&amp;cc=us&amp;l=en">Steam Store release data (JSON)</a>
+        </p>
+        <div class="table-scroll">
+          <table aria-label="Black Myth: Wukong: first-year monthly player data">
+            <thead><tr><th scope="col">Month</th><th scope="col">Average CCU</th><th scope="col">Index (M1 = 100)</th></tr></thead>
+            <tbody><tr><th scope="row">M1 · Sep 2024</th><td>332,832.44</td><td>100.00</td></tr><tr><th scope="row">M2 · Oct 2024</th><td>92,079.56</td><td>27.67</td></tr><tr><th scope="row">M3 · Nov 2024</th><td>39,811.55</td><td>11.96</td></tr><tr><th scope="row">M4 · Dec 2024</th><td>43,764.68</td><td>13.15</td></tr><tr><th scope="row">M5 · Jan 2025</th><td>33,603.26</td><td>10.10</td></tr><tr><th scope="row">M6 · Feb 2025</th><td>24,928.37</td><td>7.49</td></tr><tr><th scope="row">M7 · Mar 2025</th><td>17,440.78</td><td>5.24</td></tr><tr><th scope="row">M8 · Apr 2025</th><td>14,182.18</td><td>4.26</td></tr><tr><th scope="row">M9 · May 2025</th><td>13,116.67</td><td>3.94</td></tr><tr><th scope="row">M10 · Jun 2025</th><td>16,640.32</td><td>5.00</td></tr><tr><th scope="row">M11 · Jul 2025</th><td>20,900.67</td><td>6.28</td></tr><tr><th scope="row">M12 · Aug 2025</th><td>21,398.44</td><td>6.43</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </details></div>
         </section>
         <section class="narrative" data-contract-section="methodology"><h2>Read this before judging the chart</h2><div class="method-grid"><section><h3>Metric and window</h3><p><strong>Concurrent-player index</strong> = monthly average concurrent Steam players ÷ the first complete post-release month's average × 100.</p><ul><li>Partial launch months are excluded.</li><li>Each game has 12 consecutive complete months.</li><li>Category lines are medians of four selected games.</li></ul></section><section><h3>Sources and validation</h3><p>SteamCharts supplies the monthly average and peak concurrent Steam-player series; Steam Store API supplies release dates. Values are a Steam-only, third-party hourly-sampled activity proxy.</p><ul><li><a href="https://steamcharts.com/about" target="_blank" rel="noreferrer">SteamCharts methodology</a></li><li><a href="https://partner.steamgames.com/doc/webapi/isteamuserstats" target="_blank" rel="noreferrer">Steam’s current-player API documentation</a></li><li>Validated 144 game-month rows: no duplicate keys, no missing first-year months, and no invalid average/peak relationships.</li></ul></section></div></section>
         <section class="caveat" data-contract-section="caveats-and-assumptions"><strong>This is not a sales chart.</strong> Steam concurrent players are not sales, ownership, unique people, review scores, player hours, or activity on consoles and other PC storefronts. SteamCharts is a third-party hourly-sampled source, so its figures can be revised. The selected 12 games are an intentional portfolio sample—not a representative census of all releases.</section>
