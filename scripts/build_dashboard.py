@@ -110,7 +110,7 @@ def line_svg(rows: list[dict[str, object]]) -> str:
     def y(value: float) -> float:
         return top + plot_h - (value / y_max) * plot_h
 
-    parts = [f'<svg viewBox="0 0 {width} {height}" role="img" aria-label="Median first-year Steam audience retention by editorial category">']
+    parts = [f'<svg viewBox="0 0 {width} {height}" role="img" aria-label="Median first-year Steam concurrent-player index by editorial category">']
     for tick in range(0, y_max + 1, 25):
         yy = y(tick)
         parts.append(f'<line x1="{left}" y1="{yy:.1f}" x2="{left + plot_w}" y2="{yy:.1f}" stroke="#2b2f39" stroke-width="1"/>')
@@ -118,7 +118,7 @@ def line_svg(rows: list[dict[str, object]]) -> str:
     for month in range(1, 13):
         xx = x(month)
         parts.append(f'<text x="{xx:.1f}" y="{height - 26}" fill="#9aa1b0" text-anchor="middle" font-size="11">M{month}</text>')
-    parts.append(f'<text x="{left}" y="16" fill="#9aa1b0" font-size="11">Median audience retention index (M1 = 100)</text>')
+    parts.append(f'<text x="{left}" y="16" fill="#9aa1b0" font-size="11">Median concurrent-player index (M1 = 100)</text>')
 
     grouped: dict[str, list[dict[str, object]]] = defaultdict(list)
     for row in rows:
@@ -143,7 +143,7 @@ def bar_svg(rows: list[dict[str, object]]) -> str:
     plot_w = width - left - right
     max_value = max(float(row["month_12_retention"]) for row in rows)
     y_step = 36
-    parts = [f'<svg viewBox="0 0 {width} {height}" role="img" aria-label="Month 12 Steam audience retention ranked across twelve games">']
+    parts = [f'<svg viewBox="0 0 {width} {height}" role="img" aria-label="Month 12 Steam concurrent-player index ranked across twelve games">']
     for tick in range(0, int(math.ceil(max_value / 20) * 20) + 1, 20):
         xx = left + (tick / max_value) * plot_w
         parts.append(f'<line x1="{xx:.1f}" y1="{top}" x2="{xx:.1f}" y2="{height - bottom}" stroke="#2b2f39" stroke-width="1"/>')
@@ -175,7 +175,7 @@ def scatter_svg(rows: list[dict[str, object]]) -> str:
     def y(value: float) -> float:
         return top + plot_h - (value / max_y) * plot_h
 
-    parts = [f'<svg viewBox="0 0 {width} {height}" role="img" aria-label="Relationship between launch audience size and month 12 Steam audience retention">']
+    parts = [f'<svg viewBox="0 0 {width} {height}" role="img" aria-label="Relationship between launch audience size and month 12 Steam concurrent-player index">']
     for tick in range(0, max_y + 1, 25):
         yy = y(tick)
         parts.append(f'<line x1="{left}" y1="{yy:.1f}" x2="{left + plot_w}" y2="{yy:.1f}" stroke="#2b2f39" stroke-width="1"/>')
@@ -186,7 +186,7 @@ def scatter_svg(rows: list[dict[str, object]]) -> str:
         xx = x(tick)
         parts.append(f'<line x1="{xx:.1f}" y1="{top}" x2="{xx:.1f}" y2="{top + plot_h}" stroke="#232731" stroke-width="1"/>')
         parts.append(f'<text x="{xx:.1f}" y="{height - 34}" fill="#9aa1b0" text-anchor="middle" font-size="11">10^{tick:g}</text>')
-    parts.append(f'<text x="{left}" y="16" fill="#9aa1b0" font-size="11">Month 12 retention</text>')
+    parts.append(f'<text x="{left}" y="16" fill="#9aa1b0" font-size="11">Month 12 index</text>')
     parts.append(f'<text x="{left + plot_w / 2:.1f}" y="{height - 10}" fill="#9aa1b0" text-anchor="middle" font-size="11">First complete-month average CCU (log scale)</text>')
     for index, row in enumerate(rows):
         xx = x(float(row["log10_launch_average"]))
@@ -352,10 +352,10 @@ def main() -> None:
         <div class="hero-stats" aria-label="Scope summary"><span class="hero-stat"><strong>12</strong> games</span><span class="hero-stat"><strong>3</strong> editorial groups</span><span class="hero-stat"><strong>12</strong> complete months per game</span><span class="hero-stat"><strong>144</strong> observations</span></div>
         <section class="summary" data-contract-section="executive-summary">
           <div class="summary-label">The premise</div>
-          <div class="summary-body"><p>Each game starts at an index of <strong>100</strong> in its first complete calendar month after release. Later values show the share of that initial monthly average still playing concurrently on Steam.</p><p>The useful comparison is <strong>audience shape</strong>, not raw popularity: a smaller launch can hold on to a larger share of its first audience than a blockbuster debut.</p></div>
+          <div class="summary-body"><p>Each game starts at an index of <strong>100</strong> in its first complete calendar month after release. Later values show the monthly average concurrent Steam players relative to that first-month average. These are aggregate counts, not a measure of whether the same people returned.</p><p>The useful comparison is <strong>audience shape</strong>, not raw popularity: a smaller launch can stay closer to its own first-month baseline than a blockbuster debut.</p></div>
         </section>
         <section class="metrics" aria-label="Key metrics">
-          <div class="metric"><div class="metric-label">Highest month-12 retention</div><div class="metric-value">{source_tip(percent(float(highest_retention['month_12_retention'])), metric_source)}</div><div class="metric-note">{esc(highest_retention['game'])}</div></div>
+          <div class="metric"><div class="metric-label">Highest month-12 index</div><div class="metric-value">{source_tip(percent(float(highest_retention['month_12_retention'])), metric_source)}</div><div class="metric-note">{esc(highest_retention['game'])}</div></div>
           <div class="metric"><div class="metric-label">Largest first-full-month audience</div><div class="metric-value">{source_tip(compact(float(largest_launch['month_1_average_players'])), metric_source)}</div><div class="metric-note">{esc(largest_launch['game'])} average CCU</div></div>
           <div class="metric"><div class="metric-label">Strongest category median at M12</div><div class="metric-value">{source_tip(percent(category_m12[strongest_category]), metric_source)}</div><div class="metric-note">{esc(strongest_category)}</div></div>
           <div class="metric"><div class="metric-label">Largest later-month lift</div><div class="metric-value">{source_tip(percent(comeback_gain * 100), metric_source)}</div><div class="metric-note">{esc(comeback_game)} · descriptive, not causal</div></div>
@@ -374,7 +374,7 @@ def main() -> None:
       <article class="reading">
         <section class="narrative" data-contract-section="key-findings"><h2>What the first year reveals</h2></section>
         <div class="finding-grid">
-          <div class="finding"><p>Launch scale is not staying power.</p><div class="num">{compact(float(largest_launch['month_1_average_players']))} → {percent(float(largest_launch['month_12_retention']))}</div><p>{esc(largest_launch['game'])} had the largest initial monthly audience, but retained a small share at month 12.</p></div>
+          <div class="finding"><p>Launch scale is not staying power.</p><div class="num">{compact(float(largest_launch['month_1_average_players']))} → {percent(float(largest_launch['month_12_retention']))}</div><p>{esc(largest_launch['game'])} had the largest initial monthly audience, but its month-12 average was a small fraction of its first-month average.</p></div>
           <div class="finding"><p>Longevity can emerge from a smaller start.</p><div class="num">{percent(float(highest_retention['month_12_retention']))}</div><p>{esc(highest_retention['game'])} led the selected games at month 12, despite not having the largest initial audience.</p></div>
           <div class="finding"><p>Later lifts are visible, causes are not proven.</p><div class="num">+{percent(comeback_gain * 100)}</div><p>{esc(comeback_game)} had the largest month-over-month gain after month 3. This chart does not attribute that movement to an update or event.</p></div>
         </div>
@@ -382,13 +382,13 @@ def main() -> None:
 
       <div class="wide grid-2">
         <figure class="card source-figure">
-          <div class="card-head"><div><h3>Who retained the most by month 12?</h3><p>Ranked by monthly average CCU relative to each game's M1 average.</p></div></div>
+          <div class="card-head"><div><h3>Which games were closest to their launch-month baseline at month 12?</h3><p>Ranked by monthly average CCU relative to each game's M1 average.</p></div></div>
           <div class="legend">{category_legend}</div>
           <div class="chart-wrap"><div data-recharts-chart="month-12-ranking"><div class="chart-fallback" data-recharts-fallback>{bar_svg(ranked)}</div><div data-recharts-live aria-hidden="true"></div></div></div>
           <figcaption class="chart-note">Direct ranking answers the "staying power" question; category colors are an editorial grouping, not a performance tier.</figcaption>
         </figure>
         <figure class="card source-figure">
-          <div class="card-head"><div><h3>Launch attention vs. staying power</h3><p>First complete-month average CCU in log10 form compared with M12 retention.</p></div></div>
+          <div class="card-head"><div><h3>Launch attention vs. staying power</h3><p>First complete-month average CCU in log10 form compared with M12 index.</p></div></div>
           <div class="legend">{category_legend}</div>
           <div class="chart-wrap"><div data-recharts-chart="launch-vs-retention"><div class="chart-fallback" data-recharts-fallback>{scatter_svg(summary)}</div><div data-recharts-live aria-hidden="true"></div></div></div>
           <figcaption class="chart-note">The x-axis reports log10 CCU (for example, 5 = 100K) so games with 9K and 333K launch audiences can coexist. Each point is one game.</figcaption>
@@ -398,9 +398,9 @@ def main() -> None:
       <article class="reading">
         <section class="card table-card">
           <div class="card-head"><div><h3>Exact comparison table</h3><p>Click a title to inspect its public SteamCharts source page.</p></div></div>
-          <div class="table-scroll"><table><thead><tr><th>Game</th><th>Editorial group</th><th>M1 average CCU</th><th>M3 retention</th><th>M6 retention</th><th>M12 retention</th></tr></thead><tbody>{table_rows}</tbody></table></div>
+          <div class="table-scroll"><table><thead><tr><th>Game</th><th>Editorial group</th><th>M1 average CCU</th><th>M3 index</th><th>M6 index</th><th>M12 index</th></tr></thead><tbody>{table_rows}</tbody></table></div>
         </section>
-        <section class="narrative" data-contract-section="methodology"><h2>Read this before judging the chart</h2><div class="method-grid"><section><h3>Metric and window</h3><p><strong>Retention index</strong> = monthly average concurrent Steam players ÷ the first complete post-release month's average × 100.</p><ul><li>Partial launch months are excluded.</li><li>Each game has 12 consecutive complete months.</li><li>Category lines are medians of four selected games.</li></ul></section><section><h3>Sources and validation</h3><p>{esc(source_note)}</p><ul><li><a href="https://steamcharts.com/about" target="_blank" rel="noreferrer">SteamCharts methodology</a></li><li><a href="https://partner.steamgames.com/doc/webapi/isteamuserstats" target="_blank" rel="noreferrer">Steam’s current-player API documentation</a></li><li>{esc(quality_note)}</li></ul></section></div></section>
+        <section class="narrative" data-contract-section="methodology"><h2>Read this before judging the chart</h2><div class="method-grid"><section><h3>Metric and window</h3><p><strong>Concurrent-player index</strong> = monthly average concurrent Steam players ÷ the first complete post-release month's average × 100.</p><ul><li>Partial launch months are excluded.</li><li>Each game has 12 consecutive complete months.</li><li>Category lines are medians of four selected games.</li></ul></section><section><h3>Sources and validation</h3><p>{esc(source_note)}</p><ul><li><a href="https://steamcharts.com/about" target="_blank" rel="noreferrer">SteamCharts methodology</a></li><li><a href="https://partner.steamgames.com/doc/webapi/isteamuserstats" target="_blank" rel="noreferrer">Steam’s current-player API documentation</a></li><li>{esc(quality_note)}</li></ul></section></div></section>
         <section class="caveat" data-contract-section="caveats-and-assumptions"><strong>This is not a sales chart.</strong> Steam concurrent players are not sales, ownership, unique people, review scores, player hours, or activity on consoles and other PC storefronts. SteamCharts is a third-party hourly-sampled source, so its figures can be revised. The selected 12 games are an intentional portfolio sample—not a representative census of all releases.</section>
       </article>
     </main>
@@ -427,11 +427,11 @@ def main() -> None:
                         "type": "line",
                         "encodings": {
                             "x": {"field": "month_index", "type": "quantitative", "label": "Months since first full month"},
-                            "y": {"field": "retention_index", "type": "quantitative", "label": "Median retention index"},
+                            "y": {"field": "retention_index", "type": "quantitative", "label": "Median concurrent-player index"},
                             "color": {"field": "category", "type": "nominal"},
                         },
                         "xAxisTitle": "Months since first full month",
-                        "yAxisTitle": "Median retention index (M1 = 100)",
+                        "yAxisTitle": "Median concurrent-player index (M1 = 100)",
                         "valueFormat": "number",
                     },
                 },
@@ -442,21 +442,21 @@ def main() -> None:
                 "type": "bar",
                 "dataset": {
                     "id": "month-12-ranking",
-                    "title": "Month 12 retention ranking",
+                    "title": "Month 12 index ranking",
                     "data": ranked,
                     "chart_spec": {
                         "id": "month-12-ranking",
                         "dataset": "month-12-ranking",
-                        "title": "Month 12 retention ranking",
+                        "title": "Month 12 index ranking",
                         "type": "bar",
                         "encodings": {
                             "x": {"field": "game", "type": "nominal", "label": "Game"},
-                            "y": {"field": "month_12_retention", "type": "quantitative", "label": "M12 retention"},
+                            "y": {"field": "month_12_retention", "type": "quantitative", "label": "M12 index"},
                             "color": {"field": "category", "type": "nominal"},
                         },
                         "settings": {"orientation": "horizontal", "groupMode": "grouped"},
                         "xAxisTitle": "",
-                        "yAxisTitle": "M12 retention (%)",
+                        "yAxisTitle": "M12 index (%)",
                         "valueFormat": "number",
                     },
                 },
@@ -467,20 +467,20 @@ def main() -> None:
                 "type": "scatter",
                 "dataset": {
                     "id": "launch-vs-retention",
-                    "title": "Launch attention versus month 12 retention",
+                    "title": "Launch attention versus month 12 index",
                     "data": summary,
                     "chart_spec": {
                         "id": "launch-vs-retention",
                         "dataset": "launch-vs-retention",
-                        "title": "Launch attention versus month 12 retention",
+                        "title": "Launch attention versus month 12 index",
                         "type": "scatter",
                         "encodings": {
                             "x": {"field": "log10_launch_average", "type": "quantitative", "label": "First-month average CCU (log10; 5 = 100K)"},
-                            "y": {"field": "month_12_retention", "type": "quantitative", "label": "M12 retention"},
+                            "y": {"field": "month_12_retention", "type": "quantitative", "label": "M12 index"},
                             "color": {"field": "category", "type": "nominal"},
                         },
                         "xAxisTitle": "First complete-month average CCU (log10; 5 = 100K)",
-                        "yAxisTitle": "M12 retention (%)",
+                        "yAxisTitle": "M12 index (%)",
                         "valueFormat": "number",
                     },
                 },
